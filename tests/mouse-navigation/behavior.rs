@@ -20,6 +20,9 @@ mod tests {
     use rmk::types::keycode::{HidKeyCode, KeyCode};
     use rmk::AutoMouseLayerRunner;
 
+    const A: (u8, u8) = (1, 0);
+    const S: (u8, u8) = (1, 1);
+    const D: (u8, u8) = (1, 2);
     const J: (u8, u8) = (1, 7);
     const K: (u8, u8) = (1, 8);
     const L: (u8, u8) = (1, 9);
@@ -45,19 +48,24 @@ mod tests {
                 map[row as usize][col as usize] = action(&layout.keymap[layer][row as usize][col as usize]);
             }
         }
+        for (row, col) in [A, S, D] {
+            keys[0][row as usize][col as usize] = action(&layout.keymap[0][row as usize][col as usize]);
+        }
 
         let mut behavior = BehaviorConfig::default();
         let combos = resolved.combos.unwrap();
         behavior.combo.timeout = Duration::from_millis(combos.timeout_ms.unwrap_or(50));
         let mut navigation_combos = 0;
         for (index, combo) in combos.combos.iter().enumerate() {
-            if matches!(combo.output.as_str(), "MouseBtn4" | "MouseBtn5") {
+            let navigation = matches!(combo.output.as_str(), "MouseBtn4" | "MouseBtn5");
+            // Include S+D so S waits for its real combo window when typing "sa".
+            if navigation || combo.actions.iter().any(|key| matches!(key.as_str(), "S" | "A")) {
                 behavior.combo.combos[index] = Some(Combo::new(ComboConfig::new(
                     combo.actions.iter().map(|name| action(name)),
                     action(&combo.output),
                     combo.layer,
                 )));
-                navigation_combos += 1;
+                navigation_combos += usize::from(navigation);
             }
         }
         assert_eq!(navigation_combos, 2);
@@ -191,28 +199,38 @@ mod tests {
                 motion(&keymap).await;
                 typing(&keymap, K, HidKeyCode::K).await;
 
-                // The same physical chords must type letters in keyboard mode.
-                for (first, second, letters) in [(J, K, [HidKeyCode::J, HidKeyCode::K]), (K, L, [HidKeyCode::K, HidKeyCode::L])] {
+                // Overlapping keystrokes must type only the two letters, in order.
+                for (first, second, letters) in [
+                    (J, K, [HidKeyCode::J, HidKeyCode::K]),
+                    (K, L, [HidKeyCode::K, HidKeyCode::L]),
+                    (S, A, [HidKeyCode::S, HidKeyCode::A]),
+                    (A, S, [HidKeyCode::A, HidKeyCode::S]),
+                ] {
                     key(first, true);
+                    Timer::after_millis(10).await;
                     key(second, true);
                     Timer::after_millis(70).await;
-                    let mut seen = [false; 2];
+                    key(second, false);
+                    key(first, false);
+                    Timer::after_millis(2).await;
+                    let mut previous = [0; 6];
+                    let mut pressed = Vec::new();
                     while let Ok(report) = USB_REPORT_CHANNEL.try_receive() {
                         match report {
                             Report::KeyboardReport(report) => {
-                                for (index, letter) in letters.iter().enumerate() {
-                                    seen[index] |= report.keycodes.contains(&(*letter as u8));
+                                for code in report.keycodes {
+                                    if code != 0 && !previous.contains(&code) {
+                                        pressed.push(code);
+                                    }
                                 }
+                                previous = report.keycodes;
                             }
                             _ => panic!("navigation fired while typing"),
                         }
                     }
-                    assert_eq!(seen, [true; 2]);
+                    assert_eq!(pressed, letters.map(|code| code as u8));
+                    assert_eq!(previous, [0; 6]);
                     assert_eq!(keymap.active_layer(), 0);
-                    key(second, false);
-                    key(first, false);
-                    Timer::after_millis(2).await;
-                    USB_REPORT_CHANNEL.clear();
                 }
             };
             select(scenario, select(keyboard.run(), auto_mouse.run())).await;

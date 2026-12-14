@@ -104,7 +104,6 @@ timeout = "50ms"
 combos = [
   { actions = ["S", "D"], output = "Tab" },
   { actions = ["D", "F"], output = "WM(Tab,LShift)" },
-  { actions = ["S", "A"], output = "Macro1" },
   { actions = ["L", "Quote"], output = "WM(Quote,LShift)" },
   { actions = ["C", "V"], output = "Equal" },
   { actions = ["MouseBtn1", "K"], output = "MouseBtn4", layer = 4 },
@@ -130,6 +129,7 @@ operations = [
   { operation = "up", keycode = "LAlt" },
 ]
 
+# Keep Macro1 unbound so the Bluetooth reset stays at Macro2.
 [[behavior.macro.macros]]
 operations = [
   { operation = "tap", keycode = "TO(0)" },
