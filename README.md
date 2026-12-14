@@ -15,7 +15,7 @@ existing ZMK repository.
 ## Preserved behavior
 
 - Eight keymap layers, combos, Bluetooth profile keys and the encoder scroll map
-- Tap Zen/Han on the left thumb key, or hold for 100 ms for layer 1
+- Tap Zen/Han on the left thumb key, or hold for 130 ms for layer 1
 - Tap Tab with hold for layer 2 on the next left thumb key
 - Tap Space on the outer left thumb key
 - Tap Backspace with a 100 ms hold for Left Shift; quick double-tap hold repeats Backspace
@@ -30,7 +30,7 @@ existing ZMK repository.
 
 ## Function-layer symbols
 
-Hold Zen/Han for 100 ms for the horizontal number row (FUNCTION). A shorter
+Hold Zen/Han for 130 ms for the horizontal number row (FUNCTION). A shorter
 tap still toggles the IME. The Tab key's NUM layer keeps its 200 ms setting.
 The symbols below the numbers assume a Japanese (JIS) host layout.
 

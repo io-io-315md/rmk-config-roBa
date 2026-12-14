@@ -116,7 +116,7 @@ hold_timeout = "200ms"
 gap_timeout = "200ms"
 
 [behavior.morse.profiles]
-ZEN = { normal_mode = true, hold_timeout = "100ms", gap_timeout = "200ms", quick_tap_timeout = "0ms" }
+ZEN = { normal_mode = true, hold_timeout = "130ms", gap_timeout = "200ms", quick_tap_timeout = "0ms" }
 LAYER = { hold_on_other_press = true, hold_timeout = "200ms", gap_timeout = "200ms", quick_tap_timeout = "0ms" }
 BSP = { hold_on_other_press = true, hold_timeout = "100ms", gap_timeout = "200ms", quick_tap_timeout = "200ms" }
 
