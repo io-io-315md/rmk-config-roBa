@@ -37,14 +37,16 @@ The symbols below the numbers assume a Japanese (JIS) host layout.
 | Base position | FUNCTION | FUNCTION + Shift |
 | --- | --- | --- |
 | Z / X (under 1 / 2) | `[` / `]` | `*` / `^` |
-| C / V (under 3 / 4) | `[` / `]` | `{` / `}` |
+| C / V (under 3 / 4) | `{` / `}` | `{` / `}` |
 | N (under 6) | `\` | &#124; |
 | M (under 7) | `_` | `~` |
 | Comma (under 8) | `@` | <code>&#96;</code> |
 
 Z and X send the JIS bracket keys for Japanese corner quotes in the IME's
-hiragana mode. In direct input they produce square brackets. B passes through
-to the base layer. The keys immediately left of H and N are unchanged.
+hiragana mode. In direct input they produce square brackets. C and V send
+the shifted JIS bracket keys for curly braces without holding Shift. The IME
+controls character width. B passes through to the base layer. The keys
+immediately left of H and N are unchanged.
 
 ## Build
 
