@@ -15,7 +15,7 @@ existing ZMK repository.
 ## Preserved behavior
 
 - Eight keymap layers, combos, Bluetooth profile keys and the encoder scroll map
-- Tap Zen/Han with hold for layer 1 on the left thumb key
+- Tap Zen/Han on the left thumb key, or hold for 100 ms for layer 1
 - Tap Tab with hold for layer 2 on the next left thumb key
 - Tap Space on the outer left thumb key
 - Tap Backspace with a 100 ms hold for Left Shift; quick double-tap hold repeats Backspace
@@ -30,20 +30,21 @@ existing ZMK repository.
 
 ## Function-layer symbols
 
-Hold the left thumb Zen/Han key to activate layer 1 (FUNCTION). The row below
-the numbers has the following symbols, from left to right on each half:
+Hold Zen/Han for 100 ms for the horizontal number row (FUNCTION). A shorter
+tap still toggles the IME. The Tab key's NUM layer keeps its 200 ms setting.
+The symbols below the numbers assume a Japanese (JIS) host layout.
 
-| Half | Layer 1 | Layer 1 + Shift |
+| Base position | FUNCTION | FUNCTION + Shift |
 | --- | --- | --- |
-| Left | `( ) { } _` | `( ) [ ] /` |
-| Right, starting at the base-layer N position | `' * \|` | `" ^ \` |
+| Z / X (under 1 / 2) | `[` / `]` | `*` / `^` |
+| C / V (under 3 / 4) | `[` / `]` | `{` / `}` |
+| N (under 6) | `\` | &#124; |
+| M (under 7) | `_` | `~` |
+| Comma (under 8) | `@` | <code>&#96;</code> |
 
-Both Left Shift and Right Shift select the alternate symbols. The parentheses
-remain parentheses with Shift held, and the double quote is the ASCII `"`.
-The key below the encoder, the key immediately left of N, and the two keys
-right of the new right-hand symbols are unchanged. The base layer and all other
-layers are unchanged. Internal F14-F18 triggers keep the custom Shift behavior
-scoped to the new FUNCTION bindings.
+Z and X send the JIS bracket keys for Japanese corner quotes in the IME's
+hiragana mode. In direct input they produce square brackets. B passes through
+to the base layer. The keys immediately left of H and N are unchanged.
 
 ## Build
 
